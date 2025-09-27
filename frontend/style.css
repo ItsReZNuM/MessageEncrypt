@@ -1,0 +1,161 @@
+/*
+=============================
+* FONT DEFINITIONS & GLOBAL STYLES *
+=============================
+*/
+:root {
+    --bg-dark: #1e1e2f;
+    --card-dark: #27293d;
+    --primary-color: #7b68ee; /* Medium Slate Blue */
+    --secondary-color: #4cd137; /* Green */
+    --text-light: #e0e0f0;
+    --text-code: #f3f390; /* Light Yellow */
+    --shadow-light: rgba(0, 0, 0, 0.3);
+    
+    --font-english: 'JetBrains Mono', monospace;
+    --font-farsi: 'Dana', sans-serif;
+    
+    --transition-speed: 0.3s;
+}
+
+body, button, input, textarea {
+    font-family: var(--font-english);
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/*
+=============================
+* MAIN LAYOUT (CARD) *
+=============================
+*/
+.cipher-container {
+    background-color: var(--card-dark);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px var(--shadow-light);
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+    border: 1px solid rgba(123, 104, 238, 0.2);
+    transform: scale(0.95);
+    opacity: 0;
+    animation: fadeInScale 0.6s ease-out forwards;
+}
+
+@keyframes fadeInScale {
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 1.8em;
+}
+
+.subtitle {
+    color: #b0b0cc;
+    margin-bottom: 25px;
+    font-size: 0.9em;
+}
+
+/*
+=============================
+* INPUT/OUTPUT FIELDS *
+=============================
+*/
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-light);
+    font-weight: bold;
+}
+
+textarea {
+    width: calc(100% - 20px);
+    padding: 12px 10px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background-color: #33354b;
+    color: var(--text-code);
+    font-size: 1em;
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+    resize: none;
+    font-family: var(--font-english);
+}
+
+textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px var(--primary-color);
+    outline: none;
+}
+
+/*
+=============================
+* BUTTONS & ANIMATION *
+=============================
+*/
+.button-group {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    flex-grow: 1;
+    margin: 0 10px;
+    transition: background-color var(--transition-speed), transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+button:hover {
+    background-color: #6a5acd;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(123, 104, 238, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#statusMessage {
+    margin-top: 25px;
+    font-size: 1.1em;
+    color: var(--secondary-color);
+    min-height: 25px;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    font-family: var(--font-farsi); 
+}
+
+.animate-status {
+    opacity: 1 !important;
+}
