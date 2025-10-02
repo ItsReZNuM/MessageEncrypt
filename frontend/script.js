@@ -1,5 +1,5 @@
 // Constants and DOM Elements
-const API_BASE_URL = 'http://127.0.0.1:8000/api'; // Ensure this matches the FastAPI server address
+const API_BASE_URL = 'http://127.0.0.1:3000/api'; // Ensure this matches the FastAPI server address | Use port 8000 For FastAPI
 const messageInput = document.getElementById('messageInput');
 const encryptBtn = document.getElementById('encryptBtn');
 const decryptBtn = document.getElementById('decryptBtn');
